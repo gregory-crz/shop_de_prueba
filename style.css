@@ -1,0 +1,304 @@
+:root {
+    --color-principal: #007bff; /* Azul primario */
+    --color-principal-oscuro: #0056b3; /* Azul oscuro para hover */
+    --color-fondo-claro: #f4f4f4;
+    --color-fondo-contenedor: #ffffff;
+    --color-error: #dc3545;
+    --color-sombra-suave: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: var(--color-fondo-claro);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    min-height: 100vh;
+    padding-top: 50px; /* Espacio superior para desktop */
+    box-sizing: border-box;
+}
+
+/* --- Estilos de Login y Generales --- */
+
+.contenedor-login, .contenedor-inventario {
+    background-color: var(--color-fondo-contenedor);
+    border-radius: 12px;
+    box-shadow: 0 10px 20px var(--color-sombra-suave);
+    padding: 30px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.contenedor-login {
+    width: 380px;
+    text-align: center;
+    padding: 40px; /* Más espacio */
+    margin-top: 50px;
+}
+
+.encabezado-login h1 {
+    color: var(--color-principal);
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    font-weight: 700;
+}
+
+/* Centrado de Usuario y Contraseña */
+.caja-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra los elementos de entrada */
+}
+
+.entrada-texto {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.entrada-texto:focus {
+    border-color: var(--color-principal);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+.boton-primario {
+    /* Fondo con gradiente */
+    background: linear-gradient(145deg, var(--color-principal), #00aaff);
+    color: white;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+}
+
+.boton-primario:hover {
+    background: linear-gradient(145deg, var(--color-principal-oscuro), var(--color-principal));
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+}
+
+.boton-primario:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
+}
+
+.mensaje-error {
+    color: var(--color-error);
+    margin-top: 10px;
+    min-height: 20px; 
+}
+
+/* --- Estilos de Inventario y Carrito --- */
+
+.contenedor-inventario {
+    width: 95%; 
+    max-width: 1200px;
+    padding: 30px;
+}
+
+.encabezado-inventario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 25px;
+}
+
+.encabezado-inventario h1 {
+    font-size: 1.8em;
+    color: #333;
+}
+
+.lista-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 25px;
+}
+
+.item-producto {
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    background-color: #fcfcfc;
+    transition: box-shadow 0.3s;
+}
+
+.item-producto:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.imagen-producto {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+/* Clave de Mejora: Borde de error visual para imágenes no cargadas */
+img:not([src]):not([src=""]), 
+img[src=""], 
+img.imagen-producto[src*="imagenes/"] {
+    /* Esto lo elimina si el src existe y parece correcto */
+    border: none; 
+}
+img:not([src]):not([src=""]), 
+img[src=""] {
+    border: 2px dashed var(--color-error); /* Borde rojo si falla la ruta */
+    min-height: 150px; 
+    display: block;
+    content: "¡IMAGEN NO ENCONTRADA!";
+    font-size: 0.8em;
+    line-height: 150px;
+    color: var(--color-error);
+    background-color: #ffeeee;
+}
+
+
+.nombre-producto {
+    font-weight: 700;
+    font-size: 1.1em;
+    margin: 10px 0 5px 0;
+}
+
+.precio-producto {
+    color: #28a745; /* Verde para precios */
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Botón flotante del carrito */
+.boton-carrito {
+    background-color: #ffc107; /* Amarillo/Naranja */
+    color: #333;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(255, 193, 7, 0.5);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+.boton-carrito:hover {
+    background-color: #e0a800;
+    box-shadow: 0 6px 12px rgba(255, 193, 7, 0.6);
+}
+
+/* --- Estilos de Carrito y Checkout --- */
+
+#formulario-cliente {
+    margin-top: 30px;
+    padding: 25px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+}
+
+.resumen-compra {
+    border-top: 2px solid #ccc;
+    padding-top: 20px;
+    margin-top: 30px;
+    text-align: right;
+}
+
+#total-carrito-etiqueta {
+    font-size: 1.6em;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+#boton-checkout {
+    width: auto;
+    padding: 15px 40px;
+    font-size: 1.1em;
+    /* Color de Checkout más llamativo o diferente */
+    background: linear-gradient(145deg, #28a745, #218838);
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4);
+}
+#boton-checkout:hover {
+    background: linear-gradient(145deg, #218838, #28a745);
+    box-shadow: 0 6px 15px rgba(40, 167, 69, 0.5);
+}
+
+
+/* ... (Media Queries para responsividad deben ir al final) ... */
+@media (max-width: 600px) {
+    
+    /* Cuerpo principal */
+    body {
+        align-items: flex-start; 
+        padding-top: 20px;
+        min-height: auto;
+    }
+    
+    .contenedor-login {
+        width: 95%; /* Ocupa casi todo el ancho */
+        padding: 20px;
+        margin-top: 20px;
+    }
+    .contenedor-inventario {
+        width: 100%;
+        padding: 10px;
+        box-shadow: none; 
+    }
+    
+    /* Inventario: Forzar una sola columna */
+    .lista-productos {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .encabezado-inventario {
+        flex-direction: column; 
+        text-align: center;
+    }
+    
+    .boton-carrito {
+        position: static; 
+        margin-top: 10px;
+        width: 90%;
+        margin-bottom: 20px;
+    }
+    
+    .resumen-compra {
+        text-align: center; 
+    }
+    
+    #boton-checkout {
+        width: 100%; 
+    }
+    
+    /* Carrito: Elementos apilados */
+    .item-producto {
+        flex-direction: column; 
+        align-items: center;
+    }
+    
+    .imagen-producto-pequena {
+        width: 80%;
+        height: auto;
+        max-height: 100px;
+        margin: 0 auto 10px auto; 
+    }
+    
+    .detalle-producto {
+        width: 100%;
+        text-align: center;
+    }
+}
+/* ... (Fin de Media Queries) ... */

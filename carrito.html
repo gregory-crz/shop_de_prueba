@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElectroShop - Carrito de Compras</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="contenedor-inventario">
+      <header class="encabezado-inventario">
+        <h1>🛍️ Tu Carrito de Compras</h1>
+        <a href="inventario.html" class="boton-primario"
+          >⬅️ Volver al Inventario</a
+        >
+      </header>
+
+      <section id="lista-carrito" class="lista-productos">
+        <p id="carrito-vacio-mensaje">Tu carrito está vacío.</p>
+      </section>
+
+      <div id="formulario-cliente">
+        <h2>Datos del Cliente</h2>
+        <form id="form-cliente" class="caja-login">
+          <input
+            type="text"
+            id="nombre-cliente"
+            class="entrada-texto"
+            placeholder="Nombre (ej: Juan)"
+            required
+          />
+          <input
+            type="text"
+            id="apellido-cliente"
+            class="entrada-texto"
+            placeholder="Apellido (ej: Pérez)"
+            required
+          />
+          <input
+            type="email"
+            id="correo-cliente"
+            class="entrada-texto"
+            placeholder="Correo Electrónico (ej: correo@test.com)"
+            required
+          />
+          <input
+            type="tel"
+            id="telefono-cliente"
+            class="entrada-texto"
+            placeholder="Teléfono (ej: 555-1234)"
+            required
+          />
+        </form>
+      </div>
+
+      <div class="resumen-compra">
+        <h2 id="total-carrito-etiqueta">
+          Total: <span id="total-carrito">$0.00</span>
+        </h2>
+        <button id="boton-checkout" class="boton-primario">
+          Finalizar Compra
+        </button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
